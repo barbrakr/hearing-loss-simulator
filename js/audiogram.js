@@ -473,142 +473,73 @@ export function createAudiogram(){
     }
 
 
+canvas.style.touchAction = "none";
 
+function getCanvasPosition(event) {
+    const rect = canvas.getBoundingClientRect();
 
+    return {
+        x: (event.clientX - rect.left) * (width / rect.width),
+        y: (event.clientY - rect.top) * (height / rect.height)
+    };
+}
 
-    canvas.onmousedown =
-    e=>{
+canvas.addEventListener("pointerdown", event => {
+    const point = getCanvasPosition(event);
 
+    for (const ear of ["left", "right"]) {
+        const data = ear === "left" ? leftLoss : rightLoss;
 
-        const rect =
-            canvas.getBoundingClientRect();
+        for (let i = 0; i < data.length; i++) {
+            const dx = point.x - xPosition(i);
+            const dy = point.y - yPosition(data[i]);
 
+            if (Math.sqrt(dx * dx + dy * dy) < 14) {
+                dragging = {
+                    ear,
+                    index: i
+                };
 
-        const mx =
-            e.clientX -
-            rect.left;
-
-
-        const my =
-            e.clientY -
-            rect.top;
-
-
-
-        for(let ear of ["left","right"]){
-
-
-            let data =
-                ear==="left"
-                ? leftLoss
-                : rightLoss;
-
-
-
-            for(let i=0;i<data.length;i++){
-
-
-                let dx =
-                    mx-xPosition(i);
-
-                let dy =
-                    my-yPosition(data[i]);
-
-
-                if(
-                    Math.sqrt(dx*dx+dy*dy)
-                    <10
-                ){
-
-                    dragging={
-                        ear,
-                        index:i
-                    };
-
-                    return;
-
-                }
-
+                canvas.setPointerCapture(event.pointerId);
+                event.preventDefault();
+                return;
             }
-
         }
+    }
+});
 
-    };
+canvas.addEventListener("pointermove", event => {
+    if (!dragging) {
+        return;
+    }
 
+    const point = getCanvasPosition(event);
 
+    let db =
+        ((point.y - margin) / (height - margin * 2)) * 120;
 
+    db = Math.max(0, Math.min(120, Math.round(db)));
 
-
-    canvas.onmousemove =
-    e=>{
-
-
-        if(!dragging)
-            return;
-
-
-
-        const rect =
-            canvas.getBoundingClientRect();
-
-
-        const my =
-            e.clientY -
-            rect.top;
-
-
-
-        let db =
-            (
-                (my-margin)
-                /
-                (height-margin*2)
-            )
-            *
-            120;
-
-
-
-        db =
-            Math.max(
-                0,
-                Math.min(
-                    120,
-                    Math.round(db)
-                )
-            );
-
-
-
-        if(dragging.ear==="left")
-            leftLoss[dragging.index]=db;
-        else
-            rightLoss[dragging.index]=db;
-
-        
-
-            
-
-
-        draw();
-
-
-    };
-
-
-
-
-
-    window.onmouseup =
-    ()=>{
-
-        dragging=null;
-
-    };
-
-
+    if (dragging.ear === "left") {
+        leftLoss[dragging.index] = db;
+    } else {
+        rightLoss[dragging.index] = db;
+    }
 
     draw();
+    event.preventDefault();
+});
 
+function stopDragging(event) {
+    dragging = null;
 
+    if (
+        event &&
+        canvas.hasPointerCapture(event.pointerId)
+    ) {
+        canvas.releasePointerCapture(event.pointerId);
+    }
 }
+
+canvas.addEventListener("pointerup", stopDragging);
+canvas.addEventListener("pointercancel", stopDragging);
