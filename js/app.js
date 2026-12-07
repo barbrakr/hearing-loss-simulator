@@ -6,7 +6,7 @@ import {
     createForegroundBuffer
 } from "./foreground.js";
 
-import {
+import {ƒ
     mixBuffers
 } from "./mixer.js";
 
@@ -211,7 +211,7 @@ foregroundButton.onclick = async () => {
         foregroundBuffer = newForeground;
 
         // Keep ringing separate from hearing-loss processing
-        if (type.toLowerCase() === "tTinnitus (ringing)") {
+        if (type.toLowerCase() === "tinnitus (ringing)") {
             tinnitusBuffer = newForeground;
             foregroundBuffer = null;
         }
