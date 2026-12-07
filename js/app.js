@@ -6,7 +6,7 @@ import {
     createForegroundBuffer
 } from "./foreground.js";
 
-import {ƒ
+import {
     mixBuffers
 } from "./mixer.js";
 
