@@ -543,4 +543,6 @@ export function createAudiogram(){
     
     canvas.addEventListener("pointerup", stopDragging);
     canvas.addEventListener("pointercancel", stopDragging);
+
+    draw();
 }
