@@ -132,17 +132,6 @@ const translations = {
 };
 
 
-en: {
-
-},
-de: {
-  noiseFan: "Ventilator",
-  noiseMusic: "Musik",
-  noiseRestaurant: "Restaurantgespräche",
-  noiseTraffic: "Entfernter Verkehr"
-}
-
-
 export function setLanguage(language) {
 
     document
