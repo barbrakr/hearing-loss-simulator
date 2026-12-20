@@ -46,10 +46,10 @@ const translations = {
         sample5: "Woman (German)",
         sample6: "Whistling",
         sample7: "Bottle and water",
-        fan: "Fan",
-        music: "Music",
-        restaurant: "Restaurant chatter",
-        traffic: "Distant traffic",        
+        noiseFan: "Fan",
+        noiseMusic: "Music",
+        noiseRestaurant: "Restaurant chatter",
+        noiseTraffic: "Distant traffic",      
         audiogram: "Interactive Audiogram",
         auditoryoutput: "Auditory Output",
         spectrograms: "Spectrograms",
@@ -130,6 +130,17 @@ const translations = {
         references_title: "Referenzen und Bildnachweise"
     }
 };
+
+
+en: {
+
+},
+de: {
+  noiseFan: "Ventilator",
+  noiseMusic: "Musik",
+  noiseRestaurant: "Restaurantgespräche",
+  noiseTraffic: "Entfernter Verkehr"
+}
 
 
 export function setLanguage(language) {
