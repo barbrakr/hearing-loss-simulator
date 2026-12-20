@@ -146,6 +146,11 @@ export function setLanguage(language) {
         });
     document.getElementById("language-options").classList.add("hidden");
     document.getElementById("language-toggle").setAttribute("aria-expanded", "false");
+    const flags = {
+        en: "language/us-flag.png",
+        de: "language/germany-flag.png"
+    };
+    document.getElementById("current-language-flag").src = flags[language];   
 }
 // Make the function accessible to inline HTML onclick handlers
 window.setLanguage = setLanguage;
