@@ -272,3 +272,23 @@ background:#eeeeee;
 #language-options.hidden {
     display: none;
 }
+
+
+.audio-controls {
+    display: grid;
+    grid-template-columns: auto minmax(12rem, 1fr) auto;
+    gap: 0.75rem;
+    align-items: center;
+    max-width: 48rem;
+}
+
+.audio-controls select,
+.audio-controls button {
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .audio-controls {
+        grid-template-columns: 1fr;
+    }
+}
