@@ -42,7 +42,7 @@ const translations = {
         sample1: "Boy (English)",
         sample2: "Girl (English)",
         sample3: "Man (English)",
-        sample4: "Man (Gernan)",
+        sample4: "Man (German)",
         sample5: "Woman (German)",
         sample6: "Whistling",
         sample7: "Bottle and water",
